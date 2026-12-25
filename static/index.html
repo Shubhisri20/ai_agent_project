@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ask questions about your policy and check whether an answer is supported by it.">
+  <title>PolicyLens · Answers with evidence</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="PolicyLens home"><span class="brand-icon" aria-hidden="true">P<span>✓</span></span>Policy<span>Lens</span></a>
+    <div class="top-links"><span class="local-badge"><i></i> Runs locally · No API key</span><a href="/docs" target="_blank" rel="noopener">API docs ↗</a></div>
+  </header>
+  <main class="workspace">
+    <section class="intro">
+      <p class="eyebrow">THE POLICY, NOT THE GUESSWORK</p>
+      <h1>Good answers need evidence.</h1>
+      <p>Ask your policy a question. Then see exactly what supports the answer.</p>
+    </section>
+    <div class="layout">
+      <aside class="panel library" aria-labelledby="library-heading">
+        <div class="panel-heading"><div><span class="step">01 / REFERENCE</span><h2 id="library-heading">Your policy library</h2></div><button id="refresh" class="icon-button" title="Refresh policy folder" aria-label="Refresh policy folder">↻</button></div>
+        <label for="policy-select">Active document</label>
+        <select id="policy-select" disabled><option value="">Loading policies…</option></select>
+        <p id="policy-meta" class="small muted">Reading the policies folder.</p>
+        <div class="document-heading"><span class="document-icon" aria-hidden="true">▤</span><span>REFERENCE PREVIEW</span></div>
+        <pre id="policy-preview" tabindex="0">Your document will appear here.</pre>
+        <div class="folder-note"><strong>Add your own document</strong><p>Save a UTF-8 <code>.txt</code> or <code>.md</code> file in <code>policies/</code>, then click refresh above.</p><span>Up to 50,000 characters · No restart needed</span></div>
+      </aside>
+      <div class="main-column">
+        <section class="panel composer" aria-labelledby="composer-heading">
+          <div class="mode-switch" aria-label="Choose a tool">
+            <button id="ask-mode" class="mode active" aria-pressed="true">Ask the policy</button>
+            <button id="check-mode" class="mode" aria-pressed="false">Check an answer</button>
+          </div>
+          <div class="composer-body">
+            <span class="step">02 / EXPLORE</span>
+            <h2 id="composer-heading">What would you like to know?</h2>
+            <p id="mode-description" class="muted">The local assistant finds relevant policy sentences and shows its source.</p>
+            <form id="query-form">
+              <label id="input-label" for="query">Your question</label>
+              <textarea id="query" rows="4" maxlength="2000" required placeholder="For example, can I get a refund?" aria-describedby="input-hint character-count"></textarea>
+              <div class="input-footer"><span id="input-hint">Each question is checked independently.</span><span id="character-count">0 / 2,000</span></div>
+              <div id="suggestions" class="suggestions" aria-label="Try an example"></div>
+              <div class="action-row"><span class="small muted" id="method-label">Local, extractive assistant</span><button id="submit" class="primary" type="submit" disabled>Ask question <span aria-hidden="true">↗</span></button></div>
+            </form>
+          </div>
+        </section>
+        <div id="error" class="error" role="alert" hidden></div>
+        <section id="results" class="panel results" aria-labelledby="results-heading" aria-live="polite" aria-busy="false">
+          <div class="panel-heading"><div><span class="step">03 / EVIDENCE</span><h2 id="results-heading">Answer & review</h2></div><span id="result-status" class="status-label">READY WHEN YOU ARE</span></div>
+          <div id="empty-state" class="empty-state"><div class="empty-icon" aria-hidden="true">≡<span>✓</span></div><h3>A clear answer. A visible source.</h3><p>Select a policy and ask a question, or paste an answer to check its claims.</p></div>
+          <div id="result-content" hidden>
+            <div id="answer-section"><p id="source-label" class="eyebrow"></p><p id="answer-text" class="answer-text"></p><p class="small muted">Selected policy sentences, not a generated response. Relevance still needs your judgment.</p></div>
+            <div id="summary" class="summary" aria-label="Verdict counts"></div>
+            <div id="claims" class="claims"></div>
+            <p id="review-note" class="review-note"></p>
+          </div>
+        </section>
+      </div>
+    </div>
+    <footer><span>PolicyLens / Assessment workspace</span><span>Rule-based checks · Sentence-level evidence · No external AI calls</span></footer>
+  </main>
+</body>
+</html>
